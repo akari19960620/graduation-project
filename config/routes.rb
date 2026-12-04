@@ -10,7 +10,7 @@ resources :diagnoses, only: [ :new, :create ] do
 end
 resources :facilities, only: [ :show ] do
   resources :favorites, only: [ :create, :destroy ], shallow: true   # shallow: trueを追加して、favoritesのルーティングを簡略化
-  resources :reviews, only: [ :new, :create ]
+  resources :reviews, only: [ :new, :create, :edit, :update, :destroy ], shallow: true
 end
 resources :users, only: [ :new, :create ]
 resource :login, only: [ :new, :create ]
