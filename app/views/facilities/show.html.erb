@@ -158,15 +158,24 @@
         <!-- ここから口コミ一覧を追加 -->
         <h5>口コミ一覧</h5>
         <% @reviews.each do |review| %>
-          <div class="review">
-            <p class="review-user"><%= review.user.name %></p>
+          <div class="review" id="review_<%= dom_id(review) %>">
+            <div class="d-flex justify-content-between align-items-center">
+              <p class="review-user mb-0"><%= review.user.name %></p>
+
+              <% if logged_in? && current_user == review.user %>
+                <div class="review-actions border rounded p-1">
+                  <%= link_to "編集", edit_review_path(review), class: "btn btn-sm btn-outline-secondary" %>
+                  <%= link_to "削除", review_path(review), data: { turbo_method: :delete, turbo_confirm: "削除しますか？" }, class: "btn btn-sm btn-outline-danger" %>
+                </div>
+              <% end %>
+            </div>
+
             <p class="review-rating">費用: <%= review.cost_rating %> / 5</p>
             <p class="review-rating">医療: <%= review.medical_rating %> / 5</p>
             <p class="review-rating">環境: <%= review.facility_rating %> / 5</p>
             <p class="review-body"><%= review.comment %></p>
           </div>
         <% end %>
-
       <% else %>
         <p class="facility-note">まだ口コミがありません。</p>
       <% end %>
